@@ -1,46 +1,177 @@
 <!DOCTYPE html>
-<html>
-   <head>
-      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-      <meta http-equiv="x-ua-compatible" content="ie=edge">
-      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-      <title>DepthEye - iOS LiDAR Point Cloud Scanner</title>
-      <link rel="stylesheet" href="styles.css">
-      <link rel="icon" type="image/x-icon" href="media/favicon.png">
-   </head>
-   <body>
-            <div class="page-wrapper dark">
-               <div class="index-page">
-                  <div class="left">
-                     <div class="content">
-                        <h1>DepthEye - 3D Point Cloud Scanner</h1>
-                        <p class="small">Unlock the World in Points & Colors. Inspired by the hypnotic visuals of industrial LiDAR scans, this iOS app reveals the world as if all warmth has been stripped away, leaving behind a surreal digital beauty. Choose between heatmap with depth color effects or natural colors.</p>
-                        <div class="buttons">
-                         <a target="blank" href="https://apps.apple.com/nl/app/deptheye-3d-lidar-scanner/id6739132272">
-                             <img class="app-store" src="./media/app-store-light.svg" alt="app store button">
-                         </a>
-                         <button onclick="window.location.href='release-notes.html'" type="button" class="learn-more">Learn More</button>
-                     </div>
-
-                     </div>
-                     <footer class="footer">
-                        <ul>
-                           <li><a href="release-notes.html">Changelog</a></li>
-                           <li><a href="privacy.html">Privacy Policy</a></li>
-                           <li><a href="mailto:knoetcontact@gmail.com">Email Support</a></li>
-                        </ul>
-                     </footer>
-                  </div>
-                  <div class="right">
-                     <div class="video">
-                        <video class="knoet-video" autoplay="" loop="" preload="true" muted="" controls="" playsinline="">
-                           <source src="./media/af2.mov" type="video/mp4">
-                        </video>
-                        <img class="device" src="./media/iphone-frame-15pro.png" alt="device">
-                     </div>
-                     <span class="copy-right">© 2024 Knoet Studio</span>
-                  </div>
-               </div>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <meta content="Deptheye by Knoet Studio — apps and experiments in computer vision, 3D graphics and digital art." name="description"/>
+    <title>Deptheye</title>
+    <link href="css/site.css" rel="stylesheet"/>
+    <link rel="icon" type="image/png" href="assets/site/favicon.png"/>
+    <script defer src="js/swarm.js"></script>
+    <script defer src="js/media.js"></script>
+    <script defer src="js/gallery.js"></script>
+  </head>
+  <body>
+    <header class="hero" id="hero">
+      <canvas aria-label="Colourful particles gathering into moving clusters" id="cloud" role="img"></canvas>
+      <div class="wrap hero-content">
+        <h1>Deptheye</h1>
+        <p>By Knoet Studio: Apps and experiments in computer vision, 3D graphics and digital art.</p>
+        <div class="hero-links">
+          <a href="#projects">Projects</a>
+          <a href="mailto:knoetcontact@gmail.com">Contact</a>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <button aria-label="Pause hero animation" id="toggle-hero">Ⅱ</button>
+        <span aria-live="polite" class="sr" id="hero-status"></span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="projects" id="projects">
+        <div class="project-heading">
+          <h2>Projects</h2>
+        </div>
+        <div class="grid" id="project-grid">
+          <article class="project app-depth">
+            <div class="project-info">
+              <div class="app-heading">
+                <div class="app-icon" data-initial="D">
+                  <img alt="DepthEye app icon" data-hide-on-error="image" src="assets/deptheye/icon.webp"/>
+                </div>
+                <h3>DepthEye</h3>
+              </div>
+              <p>Capture, explore and edit the world as 3D point clouds using the iPhone’s LiDAR scanner.</p>
+              <div class="meta">
+                <span class="tag">LiDAR</span>
+                <span class="tag">3D scanning</span>
+                <span class="tag">Point clouds</span>
+                <span class="tag">3D geometry processing</span>
+                <span class="tag">Augmented reality</span>
+              </div>
+              <div class="links">
+                <a aria-label="View DepthEye on the App Store" class="store" href="https://apps.apple.com/nl/app/deptheye-3d-lidar-scanner/id6739132272"><span class="store-label">App Store</span><span aria-hidden="true" class="arrow">↗</span></a>
+              </div>
             </div>
-   </body>
+            <div class="gallery-shell">
+              <div aria-label="DepthEye screenshots and video" class="project-gallery" id="gallery-1" tabindex="0">
+                <div class="gallery-item">
+                  <div class="media video-tile" data-app="DepthEye">
+                    <img alt="DepthEye screenshot used as video poster" class="poster" src="assets/deptheye/live-scan.webp"/>
+                    <video aria-label="Original DepthEye website video" loop="" muted="" playsinline="" preload="metadata" src="assets/deptheye/af2.mov"></video>
+                    <a aria-label="Open DepthEye original video" class="fallback" href="assets/deptheye/af2.mov" rel="noopener" target="_blank">▶  Watch preview</a>
+                    <button aria-label="Pause DepthEye video">Ⅱ</button>
+                  </div>
+                  <span class="shot-caption">App preview</span>
+                </div>
+                <button aria-label="Enlarge Live LiDAR scan" class="shot gallery-item" data-title="Live LiDAR scan" type="button"><img alt="Live LiDAR scan" loading="lazy" src="assets/deptheye/live-scan.webp"/><span class="shot-caption">Live LiDAR scan</span></button>
+                <button aria-label="Enlarge Point cloud settings" class="shot gallery-item" data-title="Point cloud settings" type="button"><img alt="Point cloud settings" loading="lazy" src="assets/deptheye/scan-settings.webp"/><span class="shot-caption">Point cloud settings</span></button>
+                <button aria-label="Enlarge Measure &amp; explore" class="shot gallery-item" data-title="Measure &amp; explore" type="button"><img alt="Measure &amp; explore" loading="lazy" src="assets/deptheye/measure-explore.webp"/><span class="shot-caption">Measure &amp; explore</span></button>
+                <button aria-label="Enlarge Natural colours" class="shot gallery-item" data-title="Natural colours" type="button"><img alt="Natural-colour LiDAR scan of a dog" loading="lazy" src="assets/deptheye/natural-colours.webp"/><span class="shot-caption">Natural colours</span></button>
+              </div>
+              <div class="gallery-controls" hidden="">
+                <div class="gallery-scroll">
+                  <div class="gallery-hint">
+                    <span><span class="desktop-hint">Scroll to explore</span><span class="mobile-hint">Swipe to explore</span></span>
+                    <span aria-hidden="true" class="gallery-count"></span>
+                  </div>
+                  <input aria-controls="gallery-1" aria-label="Scroll DepthEye previews" class="gallery-range" max="1000" min="0" step="1" type="range" value="0"/>
+                </div>
+                <div class="gallery-nav">
+                  <button aria-controls="gallery-1" aria-label="Previous DepthEye previews" class="gallery-prev" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg></button>
+                  <button aria-controls="gallery-1" aria-label="Next DepthEye previews" class="gallery-next" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="project app-point">
+            <div class="project-info">
+              <div class="app-heading">
+                <div class="app-icon" data-initial="P">
+                  <img alt="PointAnimate app icon" data-hide-on-error="image" src="assets/pointanimate/icon.webp"/>
+                </div>
+                <h3>PointAnimate</h3>
+              </div>
+              <p>Turn 3D scans into animated point clouds, generative visuals and particle effects.</p>
+              <div class="meta">
+                <span class="tag">Point clouds</span>
+                <span class="tag">3D graphics</span>
+                <span class="tag">VFX</span>
+                <span class="tag">Particle animation</span>
+                <span class="tag">Augmented reality</span>
+              </div>
+              <div class="links">
+                <a aria-label="View PointAnimate on the App Store" class="store" href="https://apps.apple.com/nl/app/pointanimate-point-cloud-vfx/id6757523290"><span class="store-label">App Store</span><span aria-hidden="true" class="arrow">↗</span></a>
+              </div>
+            </div>
+            <div class="gallery-shell">
+              <div aria-label="PointAnimate screenshots and video" class="project-gallery" id="gallery-2" tabindex="0">
+                <div class="gallery-item">
+                  <div class="media video-tile" data-app="PointAnimate">
+                    <img alt="PointAnimate screenshot used as video poster" class="poster" src="assets/pointanimate/flow-dissolve.webp"/>
+                    <video aria-label="Original PointAnimate website video" loop="" muted="" playsinline="" preload="metadata" src="assets/pointanimate/af2.mov"></video>
+                    <a aria-label="Open PointAnimate original video" class="fallback" href="assets/pointanimate/af2.mov" rel="noopener" target="_blank">▶  Watch preview</a>
+                    <button aria-label="Pause PointAnimate video">Ⅱ</button>
+                  </div>
+                  <span class="shot-caption">App preview</span>
+                </div>
+                <button aria-label="Enlarge Flow Dissolve" class="shot gallery-item" data-title="Flow Dissolve" type="button"><img alt="Flow Dissolve" loading="lazy" src="assets/pointanimate/flow-dissolve.webp"/><span class="shot-caption">Flow Dissolve</span></button>
+                <button aria-label="Enlarge Point cloud cleaning" class="shot gallery-item" data-title="Point cloud cleaning" type="button"><img alt="Point cloud cleaning" loading="lazy" src="assets/pointanimate/point-cloud-cleaning.webp"/><span class="shot-caption">Point cloud cleaning</span></button>
+                <button aria-label="Enlarge Live AR effects" class="shot gallery-item" data-title="Live AR effects" type="button"><img alt="Live AR effects" loading="lazy" src="assets/pointanimate/live-ar.webp"/><span class="shot-caption">Live AR effects</span></button>
+                <button aria-label="Enlarge PointAnimate preview" class="shot gallery-item" data-title="PointAnimate preview" type="button"><img alt="PointAnimate preview" data-hide-on-error="gallery-item" loading="lazy" src="assets/pointanimate/preview.webp"/><span class="shot-caption">PointAnimate preview</span></button>
+              </div>
+              <div class="gallery-controls" hidden="">
+                <div class="gallery-scroll">
+                  <div class="gallery-hint">
+                    <span><span class="desktop-hint">Scroll to explore</span><span class="mobile-hint">Swipe to explore</span></span>
+                    <span aria-hidden="true" class="gallery-count"></span>
+                  </div>
+                  <input aria-controls="gallery-2" aria-label="Scroll PointAnimate previews" class="gallery-range" max="1000" min="0" step="1" type="range" value="0"/>
+                </div>
+                <div class="gallery-nav">
+                  <button aria-controls="gallery-2" aria-label="Previous PointAnimate previews" class="gallery-prev" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg></button>
+                  <button aria-controls="gallery-2" aria-label="Next PointAnimate previews" class="gallery-next" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="project teaser app-equuz">
+            <div class="project-info">
+              <div class="app-heading">
+                <div class="app-icon" data-initial="E">
+                  <img alt="Equuz app icon" data-hide-on-error="image" src="assets/equuz/icon.png"/>
+                </div>
+                <h3>Equuz</h3>
+              </div>
+              <p>Analyze riding position, compare rides and explore your progress with video-based pose estimation. Developed in collaboration with professional dressage riders.</p>
+              <div class="meta">
+                <span class="tag">Computer vision</span>
+                <span class="tag">Pose estimation</span>
+                <span class="tag">Dressage</span>
+                <span class="tag">Motion analysis</span>
+                <span class="tag">On-device ML</span>
+              </div>
+              <div class="links">
+                <span class="coming">Coming soon</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <dialog id="shot-dialog">
+        <div class="dialog-header">
+          <span id="shot-title"></span>
+          <button aria-label="Close screenshot" id="close-shot" type="button">×</button>
+        </div>
+        <img alt="" id="large-shot"/>
+      </dialog>
+      <footer class="footer">
+        <span>© 2026 Deptheye</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="privacy.html">Privacy</a>
+          <a href="mailto:knoetcontact@gmail.com">Contact</a>
+        </nav>
+      </footer>
+    </main>
+  </body>
 </html>

@@ -1,0 +1,22 @@
+/* Privacy policy — shares base typography and footer with the homepage. */
+.privacy-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.privacy-nav { padding: 48px 0 0; color: var(--muted); font-size: 15px; }
+.privacy-nav a:hover { color: var(--text); }
+.privacy-content { width: 100%; max-width: 700px; margin: 0 auto; padding: 70px 0 80px; flex: 1; }
+.privacy-header { margin-bottom: 36px; }
+.privacy-eyebrow { color: #857789; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; margin: 0 0 12px; }
+.privacy-header h1 { font-size: clamp(40px, 6vw, 64px); letter-spacing: -.055em; line-height: 1.08; margin: 0 0 16px; }
+.privacy-intro { font-size: 20px; color: var(--muted); line-height: 1.55; margin: 0; }
+.privacy-content section { border-top: 1px solid var(--line); padding: 23px 0 25px; }
+.privacy-content h2 { font-size: 19px; font-weight: 650; letter-spacing: -.02em; margin: 0 0 9px; }
+.privacy-content section p { color: #595959; line-height: 1.65; margin: 0; overflow-wrap: anywhere; }
+.privacy-content section a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) {
+  .privacy-nav { padding-top: 28px; }
+  .privacy-content { padding: 44px 0 48px; }
+  .privacy-intro { font-size: 18px; }
+}
